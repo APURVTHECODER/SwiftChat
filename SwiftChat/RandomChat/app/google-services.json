@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "834290895189",
+    "project_id": "sample-bf3b2",
+    "storage_bucket": "sample-bf3b2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:834290895189:android:fa0141fbed988c658f07dc",
+        "android_client_info": {
+          "package_name": "com.example.randomchat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "834290895189-48qn8jh2hmdcf3d78tfe4d3tn4v8e9n3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAF4O3k71x-prQWTnGKhhw8_Xe-_G2Kfgc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "834290895189-48qn8jh2hmdcf3d78tfe4d3tn4v8e9n3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
