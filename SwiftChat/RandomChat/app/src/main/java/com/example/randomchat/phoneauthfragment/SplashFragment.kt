@@ -55,7 +55,7 @@ class SplashFragment : Fragment() {
                 }
             }
 
-        }, 1500) // Delay for 1.5 seconds
+        }, 1000) // Delay for 1.5 seconds
 
         return binding.root
     }

@@ -5,13 +5,13 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.randomchat.R
 import com.example.randomchat.Utils
 import com.example.randomchat.adapter.SavedUserListAdapter
-import com.example.randomchat.adapter.UserAdpater
 import com.example.randomchat.databinding.FragmentSavedChatBinding
 import com.example.randomchat.models.CombinedData
 import com.example.randomchat.models.UserList
@@ -33,8 +33,14 @@ class SavedChatFragment : Fragment() {
 //        lifecycleScope.launch {
 //            database = Firebase.database.reference.child("messages")
 //        }
+        back()
         getAllUsers()
         return binding.root
+    }
+    private fun back() {
+        binding.tbProfileFragment.setOnClickListener{
+            findNavController().navigate(R.id.action_savedChatFragment_to_chatFragment)
+        }
     }
     private fun getAllUsers() {
         binding.shimmerViewContainer.visibility = View.VISIBLE
@@ -77,13 +83,35 @@ class SavedChatFragment : Fragment() {
                 CombinedData(orderedList, roomIDs)
             }.collect { combinedData ->
                 // After processing, update UI if needed
-                adapterOrder = SavedUserListAdapter(requireContext(), ::onOrderItemViewClicked)
+                adapterOrder = SavedUserListAdapter(requireContext(), ::onOrderItemViewClicked , ::onItemLongClicked)
                 binding.rv.adapter = adapterOrder
                 adapterOrder.differ.submitList(combinedData.users)
                 binding.shimmerViewContainer.visibility = View.GONE
             }
         }
     }
+    private fun onItemLongClicked(user1: String , user2: String) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete Chat")
+            .setMessage("Are you sure you want to delete this chat?")
+            .setPositiveButton("Delete") { dialog, _ ->
+                deleteChat(user1,user2)
+                dialog.dismiss()
+            }
+            .setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    private fun deleteChat(user1: String, user2:String) {
+        // Call your ViewModel to delete the user from the data source
+        lifecycleScope.launch {
+            viewModel.deleteUser(user1,user2)
+            getAllUsers()
+        }
+    }
+
     private fun onOrderItemViewClicked(orderedItems: UserList){
         val bundle = Bundle()
         bundle.putString("uid","${orderedItems.uid}")

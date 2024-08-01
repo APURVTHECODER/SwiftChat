@@ -36,10 +36,13 @@ class ChatFragment : Fragment() {
         }
         // Inflate the layout for this fragment
         search()
+
         onProfileClick()
         setStatusBarColor()
         return binding.root
     }
+
+
 
 
     private fun search() {

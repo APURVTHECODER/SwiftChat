@@ -5,33 +5,38 @@
 <!--type k layouts hote h jaise frame layout , linear layout-->
 <!--and grid layout toh sabke apne apne uses hote h -->
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#ffe9ec"
+    android:background="@color/grey"
     android:orientation="vertical"
     tools:context=".fragment.UserNameFragment">
 
-    <TextView
-        android:id="@+id/tvTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="13.00dp"
-        android:text="Enter Username"
-        android:textSize="18.20sp"
-        android:textStyle="bold"/>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+
+<!--    <ScrollView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content">-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6.50dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            <TextView
+                android:id="@+id/tvTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="13.00dp"
+                android:text="Enter Username"
+                android:textSize="18.20sp"
+                android:textStyle="bold"/>
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
@@ -89,7 +94,7 @@
                     android:layout_weight="0.5"
                     android:layout_marginHorizontal="26.00dp"
                     android:layout_marginTop="6.50dp"
-                    android:backgroundTint="@color/pink"
+                    android:backgroundTint="@color/black"
                     android:text="Save"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
@@ -97,5 +102,5 @@
             </LinearLayout>
 
         </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+<!--    </ScrollView>-->
+</androidx.constraintlayout.widget.ConstraintLayout>

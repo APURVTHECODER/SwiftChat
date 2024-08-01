@@ -3,8 +3,10 @@ package com.example.randomchat.viewmodel
 import android.os.Bundle
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.randomchat.Utils
 import com.example.randomchat.models.UserList
+import com.example.randomchat.models.UserRoomData
 import com.example.randomchat.models.Users
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
@@ -12,11 +14,15 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.getValue
+import com.google.firebase.database.ktx.database
+import com.google.firebase.ktx.Firebase
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import java.lang.reflect.Array
 
 class UserModel: ViewModel()  {
@@ -101,7 +107,21 @@ class UserModel: ViewModel()  {
         }
     }
 
-
+    fun deleteUser(userRoom1: String , userRoom2:String) {
+        // Assuming you have a repository or a way to access the database
+        viewModelScope.launch {
+            // Perform the deletion operation, e.g. Firebase, Room, etc.
+            // Example for Firebase:
+            val userRef = FirebaseDatabase.getInstance().getReference("messages").child(userRoom2)
+            userRef.removeValue().await()
+        }
+        viewModelScope.launch {
+            // Perform the deletion operation, e.g. Firebase, Room, etc.
+            // Example for Firebase:
+            val userRef = FirebaseDatabase.getInstance().getReference("messages").child(userRoom1)
+            userRef.removeValue().await()
+        }
+    }
     fun logoutUser(){
         FirebaseAuth.getInstance().signOut()
     }

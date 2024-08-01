@@ -11,15 +11,19 @@
         android:label="fragment_chat"
         tools:layout="@layout/fragment_chat" >
         <action
+            app:enterAnim="@drawable/from_right"
             android:id="@+id/action_chatFragment_to_chatRoomFragment"
             app:destination="@id/chatRoomFragment" />
         <action
+            app:enterAnim="@drawable/from_right"
             android:id="@+id/action_chatFragment_to_profileFragment"
             app:destination="@id/profileFragment" />
         <action
+            app:enterAnim="@drawable/from_right"
             android:id="@+id/action_chatFragment_to_searchFragment"
             app:destination="@id/searchFragment" />
         <action
+            app:enterAnim="@drawable/from_left"
             android:id="@+id/action_chatFragment_to_savedChatFragment"
             app:destination="@id/savedChatFragment" />
     </fragment>
@@ -27,7 +31,11 @@
         android:id="@+id/chatRoomFragment"
         android:name="com.example.randomchat.fragment.ChatRoomFragment"
         android:label="fragment_chat_room"
-        tools:layout="@layout/fragment_chat_room" />
+        tools:layout="@layout/fragment_chat_room" >
+        <action
+            android:id="@+id/action_chatRoomFragment_to_savedChatFragment"
+            app:destination="@id/savedChatFragment" />
+    </fragment>
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.randomchat.fragment.ProfileFragment"
@@ -56,5 +64,8 @@
         <action
             android:id="@+id/action_savedChatFragment_to_chatRoomFragment"
             app:destination="@id/chatRoomFragment" />
+        <action
+            android:id="@+id/action_savedChatFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
     </fragment>
 </navigation>

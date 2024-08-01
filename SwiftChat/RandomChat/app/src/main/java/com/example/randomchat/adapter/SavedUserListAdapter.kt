@@ -13,7 +13,8 @@ import com.example.randomchat.models.UserList
 
 class SavedUserListAdapter(
     private val context: Context,
-    private val onOrderItemViewClicked: (UserList) -> Unit
+    private val onOrderItemViewClicked: (UserList) -> Unit,
+    private val onItemLongClicked: (String,String) -> Unit
 ) : RecyclerView.Adapter<SavedUserListAdapter.UserViewHolder>() {
 
     class UserViewHolder(val binding: ItemViewOrdersBinding) : RecyclerView.ViewHolder(binding.root)
@@ -64,6 +65,11 @@ class SavedUserListAdapter(
         }
         holder.itemView.setOnClickListener {
             onOrderItemViewClicked(user)
+        }
+        holder.itemView.setOnLongClickListener(){
+            val rev = Utils.getCurrentUserId()+user.uid
+            onItemLongClicked(user.uid+Utils.getCurrentUserId(),rev)
+            true
         }
     }
 
