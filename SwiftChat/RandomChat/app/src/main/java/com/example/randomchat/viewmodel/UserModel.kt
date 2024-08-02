@@ -130,6 +130,11 @@ class UserModel: ViewModel()  {
     fun setSharedData(bundle: Bundle) {
         sharedData.value = bundle
     }
-
+//    fun markMessageAsRead(messageId: String) {
+//        viewModelScope.launch {
+//            val messageRef = FirebaseDatabase.getInstance().getReference("messages").child(messageId)
+//            messageRef.child("isRead").setValue(true).await()
+//        }
+//    }
 
 }

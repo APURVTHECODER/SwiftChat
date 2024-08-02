@@ -79,7 +79,8 @@ class ChatFragment : Fragment() {
 
 //                    Toast.makeText(requireContext(), "${orderedList.size}", Toast.LENGTH_SHORT).show()
                     // After processing, update UI if needed
-                    adapterOrder = UserAdpater(requireContext(), ::onOrderItemViewClicked)
+                    adapterOrder = UserAdpater(requireContext())
+//                    ::onOrderItemViewClicked
                     binding.rvOrders.adapter = adapterOrder
                     adapterOrder.differ.submitList(orderedList)
                     binding.shimmerViewContainer.visibility = View.GONE
@@ -88,17 +89,17 @@ class ChatFragment : Fragment() {
 
         }
     }
-    private fun onOrderItemViewClicked(orderedItems: UserList){
-        val bundle = Bundle()
-        bundle.putString("uid","${orderedItems.uid}")
-        bundle.putString("username", "${orderedItems.username}")
-        bundle.putString("status", "${orderedItems.status}")
-//        savedBundle = bundle
-        viewModel.setSharedData(bundle)
-        savedChat()
-        //yaha pr data bhi pass horha h ek frag se doosre frag and navigate bhi krrhe h one frag to other frag
-        findNavController().navigate(R.id.action_chatFragment_to_chatRoomFragment , bundle)
-    }
+//    private fun onOrderItemViewClicked(orderedItems: UserList){
+//        val bundle = Bundle()
+//        bundle.putString("uid","${orderedItems.uid}")
+//        bundle.putString("username", "${orderedItems.username}")
+//        bundle.putString("status", "${orderedItems.status}")
+////        savedBundle = bundle
+//        viewModel.setSharedData(bundle)
+//        savedChat()
+//        //yaha pr data bhi pass horha h ek frag se doosre frag and navigate bhi krrhe h one frag to other frag
+//        findNavController().navigate(R.id.action_chatFragment_to_chatRoomFragment , bundle)
+//    }
 
     private fun savedChat() {
         binding.chats.setOnClickListener {

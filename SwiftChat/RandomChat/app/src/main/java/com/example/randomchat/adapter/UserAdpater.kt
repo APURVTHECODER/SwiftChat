@@ -9,11 +9,12 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.example.randomchat.Utils
+import com.example.randomchat.databinding.ItemViewLockBinding
 import com.example.randomchat.databinding.ItemViewOrdersBinding
 import com.example.randomchat.models.UserList
-
-class UserAdpater(val context: Context, val onOrderItemViewClicked: (UserList) -> Unit) :RecyclerView.Adapter<UserAdpater.UserViewHolder>(){
-    class UserViewHolder(val binding: ItemViewOrdersBinding) : ViewHolder(binding.root) {
+//, val onOrderItemViewClicked: (UserList) -> Unit
+class UserAdpater(val context: Context) :RecyclerView.Adapter<UserAdpater.UserViewHolder>(){
+    class UserViewHolder(val binding: ItemViewLockBinding) : ViewHolder(binding.root) {
 
     }
     val diffUtil = object : DiffUtil.ItemCallback<UserList>(){
@@ -30,7 +31,7 @@ class UserAdpater(val context: Context, val onOrderItemViewClicked: (UserList) -
     val differ = AsyncListDiffer(this , diffUtil)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UserAdpater.UserViewHolder {
-        return UserViewHolder(ItemViewOrdersBinding.inflate(LayoutInflater.from(parent.context),parent,false))
+        return UserViewHolder(ItemViewLockBinding.inflate(LayoutInflater.from(parent.context),parent,false))
     }
 
     override fun onBindViewHolder(holder: UserAdpater.UserViewHolder, position: Int) {
@@ -60,9 +61,9 @@ class UserAdpater(val context: Context, val onOrderItemViewClicked: (UserList) -
 
 
         }
-        holder.itemView.setOnClickListener{
-            onOrderItemViewClicked(order)
-        }
+//        holder.itemView.setOnClickListener{
+//            onOrderItemViewClicked(order)
+//        }
 
     }
 

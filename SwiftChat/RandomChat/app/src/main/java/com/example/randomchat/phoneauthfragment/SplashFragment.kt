@@ -102,7 +102,7 @@ class SplashFragment : Fragment() {
 
     private fun setStatusBarColor() {
         activity?.window?.apply {
-            val statusBarColors = ContextCompat.getColor(requireContext(), R.color.pink)
+            val statusBarColors = ContextCompat.getColor(requireContext(), R.color.grey)
             statusBarColor = statusBarColors
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR

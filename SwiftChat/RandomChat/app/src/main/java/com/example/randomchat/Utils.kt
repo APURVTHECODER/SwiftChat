@@ -42,11 +42,6 @@ object Utils
     fun getCurrentUserId() : String {
         return FirebaseAuth.getInstance().currentUser?.uid.toString()
     }
-
-    fun getRandomId() : String{
-        return (1..25).map{(('A'..'Z')+('a'..'z')+('0'..'9')).random()}.joinToString("")
-    }
-
         fun getTimeAgo(time: Long): String? {
             val now: Long = System.currentTimeMillis()
             if (time > now || time <= 0) {
